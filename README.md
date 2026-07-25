@@ -5,8 +5,7 @@ A responsive university management portal built with **HTML, CSS, JavaScript, PH
 
 ## 📸 Preview
 
-<!-- Add a screenshot here for extra polish -->
-<!-- ![Portal Preview](kiitview.png) -->
+https://github.com/swastika-1/kiit-university-portal/tree/main/kiit%20website%20img
 
 ---
 
