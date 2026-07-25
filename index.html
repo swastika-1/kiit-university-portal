@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIIT University | Official Web Portal</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Segoe UI',Roboto,sans-serif;
+display:flex;
+height:100vh;
+background:#f8fafc;
+}
+/* NOTIFICATION TOAST */
+
+.toast{
+position:fixed;
+top:30px;
+right:30px;
+min-width:280px;
+padding:16px 22px;
+border-radius:10px;
+color:#fff;
+font-weight:600;
+box-shadow:0 8px 25px rgba(0,0,0,0.2);
+transform:translateX(120%);
+transition:transform 0.4s ease;
+z-index:9999;
+}
+
+.toast.show{
+transform:translateX(0);
+}
+
+.toast.success{
+background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.toast.update{
+background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.toast.delete{
+background:linear-gradient(135deg,#dc2626,#ef4444);
+}
+
+/* SIDEBAR */
+.sidebar{
+width:320px;
+background:#fff;
+border-right:1px solid #e2e8f0;
+box-shadow:4px 0 15px rgba(0,0,0,0.05);
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+.image-header{
+padding:5px;
+text-align:center;
+border-bottom:1px solid #f1f5f9;
+}
+.image-header img{max-width:160px}
+.nav-links{
+list-style:none;
+padding:5px 0;
+margin:0;
+display:flex;
+flex-direction:column;
+}
+.nav-links li{padding:5px 25px}
+.nav-links li a{
+display:block;
+padding:10px 18px;
+font-weight:700;
+color:#16a34a;
+border-radius:10px;
+cursor:pointer;
+text-decoration:none;
+}
+.nav-links li a:hover,
+.nav-links li a.active{
+background:#f0fdf4;
+color:#1e40af;
+}
+
+/* MAIN */
+.main-content{
+flex:1;
+padding:50px 80px;
+overflow-y:auto;
+}
+.section-content{display:none}
+.section-content.active{display:block}
+
+/* HEADINGS */
+h2{
+color:#1e3a8a;
+font-size:2.2rem;
+margin-bottom:25px;
+border-bottom:4px solid #16a34a;
+display:inline-block;
+}
+
+/* CARD */
+.info-card{
+background:#fff;
+padding:40px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+margin-bottom:30px;
+}
+
+/* GRID */
+.grid-info{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+.stat-box{
+background:#f1f5f9;
+padding:15px;
+border-radius:8px;
+border-left:4px solid #16a34a;
+}
+
+/* FORMS */
+input,textarea{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+margin-bottom:15px;
+font-size:1rem;
+}
+textarea{resize:none}
+.btn-row{display:flex;gap:15px;margin-top:10px}
+.btn-primary{
+background:#16a34a;
+color:#fff;
+border:none;
+padding:12px 30px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+.btn-secondary{
+background:#94a3b8;
+color:#fff;
+border:none;
+padding:12px 30px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* ADMIN FORM GRID */
+.admin-form-card{max-width:900px;margin:auto}
+.admin-form-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:20px;
+}
+.department-row{
+grid-column:span 2;
+display:flex;
+gap:20px;
+}
+.admin-form-grid textarea{grid-column:span 2;height:60px}
+.save-btn-wrapper{display:flex;align-items:flex-end}
+</style>
+</head>
+
+
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<div class="image-header">
+<img src="kiitlogo.png">
+</div>
+<ul class="nav-links">
+<li><a onclick="showSection('home')" class="active">Home</a></li>
+<li><a onclick="showSection('about')">About KIIT</a></li>
+<li><a onclick="showSection('academics')">Academics</a></li>
+<li><a onclick="showSection('faculty')">Faculty</a></li>
+<li><a onclick="showSection('research')">Research</a></li>
+<li><a onclick="showSection('contact')">Contact</a></li>
+<li><a onclick="showSection('students')">Students</a></li>
+<li><a onclick="showSection('admin-login')">Admin</a></li>
+</ul>
+</div>
+
+<div class="main-content">
+
+<!-- HOME -->
+<section id="home" class="section-content active">
+<h2>Welcome to KIIT</h2>
+<div class="info-card">
+<img src="kiitview.png" style="width:100%;border-radius:12px;margin-bottom:20px">
+<p>Kalinga Institute of Industrial Technology (KIIT) is a premier university located in Bhubaneswar, Odisha. It has become a global center for learning, attracting students from over 50 countries.</p>
+<div class="grid-info">
+<div class="stat-box"><strong>Campus:</strong> 25+ specialized campuses.</div>
+<div class="stat-box"><strong>Placements:</strong> Consistently 100% placement record.</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-content">
+<h2>About the University</h2>
+<div class="info-card">
+<p>Founded by Dr. Achyuta Samanta in 1992, KIIT has grown into an Institution of Eminence.</p>
+<p>KISS provides free education to over 30,000 indigenous children.</p>
+</div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="section-content">
+<h2>Academic Excellence</h2>
+<div class="info-card">
+<ul>
+<li><strong>Technology:</strong> B.Tech, AI, Robotics</li>
+<li><strong>Medical:</strong> KIMS</li>
+<li><strong>Management & Law:</strong> KSOM & KLS</li>
+</ul>
+</div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="section-content">
+<h2>Distinguished Faculty</h2>
+<div class="info-card">
+<p>Over 2,500 faculty members with international experience.</p>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="section-content">
+<h2>Innovation & Research</h2>
+<div class="info-card">
+<div class="grid-info">
+<div class="stat-box"><strong>Patents:</strong> 100+</div>
+<div class="stat-box"><strong>Centers:</strong> IoT, Materials Science</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-content">
+<h2>Get in Touch</h2>
+<div class="info-card">
+<p>KIIT University, Bhubaneswar, Odisha – 751024</p>
+<p>Email: admission@kiit.ac.in</p>
+</div>
+</section>
+
+<!-- UPDATED STUDENTS SECTION -->
+<section id="students" class="section-content">
+<h2>Search Student by Roll Number</h2>
+
+<div class="info-card">
+<form method="GET" action="search_student.php" target="studentResult">
+
+<input type="text" name="roll" placeholder="Enter Roll Number" required>
+
+<button class="btn-primary">Search Student</button>
+
+</form>
+</div>
+
+<div class="info-card">
+<iframe name="studentResult" width="100%" height="300" style="border:none"></iframe>
+</div>
+
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="admin-login" class="section-content">
+<h2>Admin Verification</h2>
+<div class="info-card">
+<input id="adminUser" placeholder="Username">
+<input id="adminPass" type="password" placeholder="Password">
+<div class="btn-row">
+<button class="btn-primary" onclick="validateLogin()">Login</button>
+<button class="btn-secondary" onclick="showSection('home')">Cancel</button>
+</div>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin-dashboard" class="section-content">
+<h2>Admin Dashboard</h2>
+<div class="info-card">
+<div class="btn-row">
+<button class="btn-primary" onclick="showSection('admin-form')">Add Students</button>
+<button class="btn-primary" onclick="showSection('view-students')">View Students</button>
+<button class="btn-primary" onclick="showSection('edit-student')">Edit Students</button>
+<button class="btn-primary" onclick="showSection('delete-student')">Delete Students</button>
+</div>
+</div>
+</section>
+
+<!-- ADD STUDENT -->
+<section id="admin-form" class="section-content">
+<h2>Student Record Entry</h2>
+<div class="info-card admin-form-card">
+<form class="admin-form-grid" method="POST" action="save_students.php">
+<input name="name" placeholder="Student Name" required>
+<input name="roll" placeholder="Roll No" required>
+<input name="semester" placeholder="Semester">
+<div class="department-row">
+<label><input type="checkbox" name="department[]" value="CSE"> CSE</label>
+<label><input type="checkbox" name="department[]" value="IT"> IT</label>
+<label><input type="checkbox" name="department[]" value="CSCE"> CSCE</label>
+<label><input type="checkbox" name="department[]" value="CSSE"> CSSE</label>
+</div>
+<input name="email" placeholder="Email">
+<input name="cgpa" placeholder="CGPA">
+<textarea name="address" placeholder="Address"></textarea>
+<div class="save-btn-wrapper">
+<button class="btn-primary">Save Record</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- EDIT STUDENT -->
+<section id="edit-student" class="section-content">
+<h2>Edit Student</h2>
+<div class="info-card">
+<form method="GET" action="edit_students.php">
+<input name="roll" placeholder="Enter Roll No" required>
+<button class="btn-primary">Fetch Student</button>
+</form>
+</div>
+</section>
+
+<!-- DELETE STUDENT -->
+<section id="delete-student" class="section-content">
+<h2>Delete Student</h2>
+<div class="info-card">
+<form method="POST" action="delete_students.php" onsubmit="return confirm('Are you sure?')">
+<input name="roll" placeholder="Enter Roll No" required>
+<button class="btn-primary">Delete Student</button>
+</form>
+</div>
+</section>
+
+<!-- VIEW STUDENTS (ADMIN) -->
+<section id="view-students" class="section-content">
+<h2>Student Records</h2>
+<div class="info-card">
+<iframe src="view_students.php" width="100%" height="400" style="border:none"></iframe>
+</div>
+</section>
+
+</div>
+
+<script>
+
+function showSection(id){
+document.querySelectorAll('.section-content').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function validateLogin(){
+if(adminUser.value==="admin" && adminPass.value==="1234"){
+showSection('admin-dashboard');
+}else{
+alert("Incorrect Credentials! Access Denied.");
+}
+}
+
+/* BEAUTIFUL NOTIFICATIONS */
+
+function showToast(message,type){
+
+const toast=document.getElementById("toast");
+
+toast.className="toast "+type;
+toast.innerHTML=message;
+
+setTimeout(()=>{
+toast.classList.add("show");
+},100);
+
+setTimeout(()=>{
+toast.classList.remove("show");
+},3500);
+
+}
+
+window.onload=function(){
+
+const params=new URLSearchParams(window.location.search);
+
+if(params.get("section")){
+showSection(params.get("section"));
+}
+
+if(params.get("success")==="1"){
+showToast("✔ Student added successfully","success");
+}
+
+if(params.get("updated")==="1"){
+showToast("✏ Student updated successfully","update");
+}
+
+if(params.get("deleted")==="1"){
+showToast("🗑 Student deleted successfully","delete");
+}
+
+}
+
+</script>
+<script>
+
+function showSection(id){
+document.querySelectorAll('.section-content').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function validateLogin(){
+if(adminUser.value==="admin" && adminPass.value==="1234"){
+showSection('admin-dashboard');
+}else{
+alert("Incorrect Credentials! Access Denied.");
+}
+}
+
+/* SUCCESS NOTIFICATIONS */
+
+window.onload = function(){
+
+const params = new URLSearchParams(window.location.search);
+
+if(params.get("section")){
+showSection(params.get("section"));
+}
+
+if(params.get("success") === "1"){
+alert("Student added successfully!");
+}
+
+if(params.get("updated") === "1"){
+alert("Student updated successfully!");
+}
+
+if(params.get("deleted") === "1"){
+alert("Student deleted successfully!");
+}
+
+};
+
+</script>
+
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
